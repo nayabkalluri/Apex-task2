@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Dashboard | Task Manager & Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* Base styles and reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --dark: #1e1e2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text: #333;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            --card-bg: rgba(30, 30, 46, 0.92);
+            --text: #f0f0f0;
+            --light: #252536;
+            --dark: #f8f9fa;
+            --gray: #a0a0b0;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3, #7209b7);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .mode-toggle {
+            background: var(--light);
+            border: none;
+            width: 50px;
+            height: 26px;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 3px;
+        }
+        
+        .toggle-circle {
+            position: absolute;
+            background: var(--primary);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: var(--transition);
+            left: 3px;
+        }
+        
+        body.dark-mode .toggle-circle {
+            transform: translateX(24px);
+            background: var(--success);
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: var(--light);
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Main Content Layout */
+        main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            #form-section {
+                grid-column: 1 / -1;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            main {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .section-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .section-header h2 i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: var(--light);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+        }
+        
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 14px;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 40px;
+            color: var(--gray);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--text);
+        }
+        
+        textarea {
+            padding-left: 15px;
+            min-height: 120px;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .error {
+            color: var(--warning);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* To-Do List Styles */
+        #todo-form {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        #todo-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--light);
+            color: var(--text);
+        }
+        
+        #todo-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        #todo-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #todo-list::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 4px;
+        }
+        
+        #todo-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            border-left: 3px solid var(--accent);
+            gap: 12px;
+        }
+        
+        .todo-item:hover {
+            background: rgba(67, 97, 238, 0.05);
+            transform: translateX(3px);
+        }
+        
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: var(--gray);
+        }
+        
+        .todo-checkbox {
+            margin-top: 3px;
+            accent-color: var(--success);
+        }
+        
+        .todo-content {
+            flex: 1;
+        }
+        
+        .todo-text {
+            word-break: break-word;
+            margin-bottom: 5px;
+        }
+        
+        .todo-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .todo-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .todo-btn {
+            background: transparent;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+        }
+        
+        .todo-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .remove-btn:hover {
+            color: var(--warning);
+        }
+        
+        .edit-btn:hover {
+            color: var(--accent);
+        }
+        
+        /* Image Gallery Styles */
+        #gallery-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .file-upload-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 30px 20px;
+            background-color: rgba(67, 97, 238, 0.03);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .file-upload-container:hover {
+            background-color: rgba(67, 97, 238, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .file-upload-container i {
+            font-size: 48px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload-container p {
+            margin-bottom: 5px;
+            color: var(--text);
+            text-align: center;
+        }
+        
+        .file-upload-container .small {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .file-upload-container input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+        
+        #gallery::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #gallery::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 4px;
+        }
+        
+        #gallery::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 1;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .gallery-btn {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .gallery-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        .gallery-btn.remove-btn:hover {
+            color: var(--warning);
+        }
+        
+        .gallery-btn.view-btn:hover {
+            color: var(--success);
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--gray);
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+        
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--warning);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            #todo-form, #gallery-form {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+            }
+            
+            nav a {
+                width: 100%;
+            }
+            
+            #gallery {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>TaskMaster Pro</span>
+            </div>
+            <div class="header-controls">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Hello, User</span>
+                </div>
+                <button class="mode-toggle" id="mode-toggle">
+                    <div class="toggle-circle"></div>
+                </button>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="#"><i class="fas fa-images"></i> Gallery</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+        </header>
+        
+        <main>
+            <section class="section" id="form-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope"></i> Contact Form</h2>
+                    <div class="section-actions">
+                        <button class="action-btn" title="Clear form">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                        <button class="action-btn" title="Save draft">
+                            <i class="fas fa-save"></i>
+                        </button>
+                    </div>
+                </div>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="name" name="name" placeholder="Enter your name">
+                        <div class="error" id="name-error">Name is required</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email">
+                        <div class="error" id="email-error">Valid email is required</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <i class="fas fa-tag input-icon"></i>
+                        <input type="text" id="subject" name="subject" placeholder="Enter subject">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Enter your message"></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn">
+                            <i class="fas fa-paper-plane"></i> Submit Form
+                        </button>
+                        <button type="reset" class="btn btn-outline">
+                            <i class="fas fa-times"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <section class="section" id="todo-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tasks"></i> Task Manager</h2>
+                    <div class="section-actions">
+                        <button class="action-btn" id="clear-completed" title="Clear completed">
+                            <i class="fas fa-check-circle"></i>
+                        </button>
+                        <button class="action-btn" id="clear-all" title="Clear all">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="todo-app">
+                    <form id="todo-form">
+                        <input type="text" id="todo-input" placeholder="Add a new task...">
+                        <button type="submit" class="btn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </form>
+                    
+                    <ul id="todo-list">
+                        <li class="todo-item">
+                            <input type="checkbox" class="todo-checkbox" checked>
+                            <div class="todo-content">
+                                <div class="todo-text">Create responsive layout</div>
+                                <div class="todo-date">Added: Today</div>
+                            </div>
+                            <div class="todo-actions">
+                                <button class="todo-btn edit-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="todo-btn remove-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox" class="todo-checkbox">
+                            <div class="todo-content">
+                                <div class="todo-text">Implement form validation</div>
+                                <div class="todo-date">Added: Today</div>
+                            </div>
+                            <div class="todo-actions">
+                                <button class="todo-btn edit-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="todo-btn remove-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox" class="todo-checkbox">
+                            <div class="todo-content">
+                                <div class="todo-text">Build dynamic task manager</div>
+                                <div class="todo-date">Added: Today</div>
+                            </div>
+                            <div class="todo-actions">
+                                <button class="todo-btn edit-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="todo-btn remove-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="section" id="gallery-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-images"></i> Media Gallery</h2>
+                    <div class="section-actions">
+                        <button class="action-btn" id="clear-gallery" title="Clear gallery">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="gallery-app">
+                    <form id="gallery-form">
+                        <div class="file-upload-container">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click or drag images to upload</p>
+                            <p class="small">(Supports JPG, PNG, GIF up to 5MB)</p>
+                            <input type="file" id="file-input" accept="image/*" multiple>
+                        </div>
+                        <button type="button" id="upload-btn" class="btn">
+                            <i class="fas fa-upload"></i> Upload Images
+                        </button>
+                    </form>
+                    
+                    <div id="gallery">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Nature">
+                            <div class="gallery-overlay">
+                                <div class="gallery-actions">
+                                    <button class="gallery-btn view-btn">
+                                        <i class="fas fa-search-plus"></i>
+                                    </button>
+                                    <button class="gallery-btn remove-btn">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Mountain">
+                            <div class="gallery-overlay">
+                                <div class="gallery-actions">
+                                    <button class="gallery-btn view-btn">
+                                        <i class="fas fa-search-plus"></i>
+                                    </button>
+                                    <button class="gallery-btn remove-btn">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 TaskMaster Pro Dashboard. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--warning);"></i></p>
+        </footer>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image">
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const modeToggle = document.getElementById('mode-toggle');
+        modeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            // Save preference to localStorage
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+        
+        // Form Validation
+        const contactForm = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        // Real-time validation
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.trim() === '') {
+                nameError.style.display = 'block';
+            } else {
+                nameError.style.display = 'none';
+            }
+        });
+        
+        emailInput.addEventListener('input', () => {
+            if (emailInput.value.trim() === '' || !emailRegex.test(emailInput.value)) {
+                emailError.style.display = 'block';
+            } else {
+                emailError.style.display = 'none';
+            }
+        });
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Validate name
+            if (nameInput.value.trim() === '') {
+                nameError.style.display = 'block';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+            }
+            
+            // Validate email
+            if (emailInput.value.trim() === '' || !emailRegex.test(emailInput.value)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+            
+            // If valid, show success message
+            if (isValid) {
+                // Show success notification
+                showNotification('Form submitted successfully!', 'success');
+                this.reset();
+            }
+        });
+        
+        // To-Do List Functionality
+        const todoForm = document.getElementById('todo-form');
+        const todoInput = document.getElementById('todo-input');
+        const todoList = document.getElementById('todo-list');
+        const clearCompletedBtn = document.getElementById('clear-completed');
+        const clearAllBtn = document.getElementById('clear-all');
+        
+        todoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const taskText = todoInput.value.trim();
+            
+            if (taskText) {
+                addTodoItem(taskText);
+                todoInput.value = '';
+                todoInput.focus();
+            }
+        });
+        
+        function addTodoItem(text) {
+            const li = document.createElement('li');
+            li.className = 'todo-item';
+            
+            const date = new Date();
+            const dateString = date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            li.innerHTML = `
+                <input type="checkbox" class="todo-checkbox">
+                <div class="todo-content">
+                    <div class="todo-text">${text}</div>
+                    <div class="todo-date">Added: ${dateString}</div>
+                </div>
+                <div class="todo-actions">
+                    <button class="todo-btn edit-btn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="todo-btn remove-btn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            todoList.prepend(li);
+            
+            // Add event listeners
+            li.querySelector('.todo-checkbox').addEventListener('change', function() {
+                li.classList.toggle('completed', this.checked);
+            });
+            
+            li.querySelector('.remove-btn').addEventListener('click', function() {
+                li.remove();
+                checkTodoListEmpty();
+            });
+            
+            li.querySelector('.edit-btn').addEventListener('click', function() {
+                const newText = prompt('Edit task:', text);
+                if (newText !== null && newText.trim() !== '') {
+                    li.querySelector('.todo-text').textContent = newText.trim();
+                }
+            });
+            
+            // Remove empty message if present
+            const emptyMessage = todoList.querySelector('.empty-message');
+            if (emptyMessage) emptyMessage.remove();
+        }
+        
+        // Add event listeners to existing to-do items
+        document.querySelectorAll('#todo-list .todo-item').forEach(item => {
+            const checkbox = item.querySelector('.todo-checkbox');
+            const removeBtn = item.querySelector('.remove-btn');
+            const editBtn = item.querySelector('.edit-btn');
+            const todoText = item.querySelector('.todo-text');
+            
+            checkbox.addEventListener('change', function() {
+                item.classList.toggle('completed', this.checked);
+            });
+            
+            removeBtn.addEventListener('click', function() {
+                item.remove();
+                checkTodoListEmpty();
+            });
+            
+            editBtn.addEventListener('click', function() {
+                const currentText = todoText.textContent;
+                const newText = prompt('Edit task:', currentText);
+                if (newText !== null && newText.trim() !== '') {
+                    todoText.textContent = newText.trim();
+                }
+            });
+        });
+        
+        // Clear completed tasks
+        clearCompletedBtn.addEventListener('click', function() {
+            const completedItems = document.querySelectorAll('#todo-list .todo-item.completed');
+            if (completedItems.length === 0) {
+                showNotification('No completed tasks to remove', 'info');
+                return;
+            }
+            
+            completedItems.forEach(item => item.remove());
+            checkTodoListEmpty();
+            showNotification('Completed tasks cleared', 'success');
+        });
+        
+        // Clear all tasks
+        clearAllBtn.addEventListener('click', function() {
+            if (todoList.children.length === 0) {
+                showNotification('Task list is already empty', 'info');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear all tasks?')) {
+                todoList.innerHTML = '';
+                checkTodoListEmpty();
+                showNotification('All tasks cleared', 'success');
+            }
+        });
+        
+        function checkTodoListEmpty() {
+            if (todoList.children.length === 0) {
+                todoList.innerHTML = '<li class="empty-message">No tasks yet. Add some tasks!</li>';
+            }
+        }
+        
+        // Image Gallery Functionality
+        const fileInput = document.getElementById('file-input');
+        const uploadBtn = document.getElementById('upload-btn');
+        const gallery = document.getElementById('gallery');
+        const clearGalleryBtn = document.getElementById('clear-gallery');
+        let uploadedFiles = [];
+        
+        // Handle file selection
+        fileInput.addEventListener('change', function(e) {
+            uploadedFiles = Array.from(e.target.files);
+            
+            if (uploadedFiles.length > 0) {
+                uploadBtn.innerHTML = <i class="fas fa-upload"></i> Upload ${uploadedFiles.length} Image(s);
+            } else {
+                uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Images';
+            }
+        });
+        
+        // Handle file upload
+        uploadBtn.addEventListener('click', function() {
+            if (uploadedFiles.length === 0) {
+                showNotification('Please select images to upload', 'warning');
+                return;
+            }
+            
+            let uploadedCount = 0;
+            
+            uploadedFiles.forEach(file => {
+                if (file.type.match('image.*')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        addImageToGallery(e.target.result);
+                        uploadedCount++;
+                        
+                        if (uploadedCount === uploadedFiles.length) {
+                            showNotification(${uploadedCount} images uploaded successfully, 'success');
+                        }
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Reset the file input
+            fileInput.value = '';
+            uploadedFiles = [];
+            uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Images';
+        });
+        
+        function addImageToGallery(imageData) {
+            // Create new gallery item
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            
+            galleryItem.innerHTML = `
+                <img src="${imageData}" alt="Uploaded image">
+                <div class="gallery-overlay">
+                    <div class="gallery-actions">
+                        <button class="gallery-btn view-btn">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="gallery-btn remove-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            gallery.prepend(galleryItem);
+            
+            // Add event listeners to the buttons
+            galleryItem.querySelector('.view-btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                openLightbox(imageData);
+            });
+            
+            galleryItem.querySelector('.remove-btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                galleryItem.remove();
+                checkGalleryEmpty();
+            });
+            
+            // Also make the entire image clickable to view
+            galleryItem.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    openLightbox(imageData);
+                }
+            });
+            
+            // Remove empty message if present
+            const emptyMessage = gallery.querySelector('.empty-message');
+            if (emptyMessage) emptyMessage.remove();
+        }
+        
+        // Clear gallery
+        clearGalleryBtn.addEventListener('click', function() {
+            if (gallery.children.length === 0) {
+                showNotification('Gallery is already empty', 'info');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear the entire gallery?')) {
+                gallery.innerHTML = '';
+                checkGalleryEmpty();
+                showNotification('Gallery cleared', 'success');
+            }
+        });
+        
+        // Add event listeners to existing gallery items
+        document.querySelectorAll('#gallery .gallery-item').forEach(item => {
+            const imgSrc = item.querySelector('img').src;
+            const viewBtn = item.querySelector('.view-btn');
+            const removeBtn = item.querySelector('.remove-btn');
+            
+            viewBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openLightbox(imgSrc);
+            });
+            
+            removeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                item.remove();
+                checkGalleryEmpty();
+            });
+            
+            // Make the entire image clickable to view
+            item.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    openLightbox(imgSrc);
+                }
+            });
+        });
+        
+        function checkGalleryEmpty() {
+            if (gallery.children.length === 0) {
+                gallery.innerHTML = '<div class="empty-message">No images yet. Upload some images!</div>';
+            }
+        }
+        
+        // Lightbox functionality
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-image');
+        const closeModal = document.querySelector('.close-modal');
+        
+        function openLightbox(imageSrc) {
+            modal.style.display = 'flex';
+            modalImg.src = imageSrc;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Drag and drop functionality
+        const dropArea = document.querySelector('.file-upload-container');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.style.backgroundColor = 'rgba(67, 97, 238, 0.15)';
+            dropArea.style.borderColor = '#3a0ca3';
+        }
+        
+        function unhighlight() {
+            dropArea.style.backgroundColor = 'rgba(67, 97, 238, 0.03)';
+            dropArea.style.borderColor = 'var(--primary)';
+        }
+        
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            fileInput.files = files;
+            uploadedFiles = Array.from(files);
+            
+            if (uploadedFiles.length > 0) {
+                uploadBtn.innerHTML = <i class="fas fa-upload"></i> Upload ${uploadedFiles.length} Image(s);
+                showNotification(${uploadedFiles.length} images ready for upload, 'info');
+            }
+        }
+        
+        // Notification function
+        function showNotification(message, type) {
+            // Remove existing notification if any
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = notification ${type};
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(-20px)';
+                
+                // Remove after animation
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize empty state checks
+        checkTodoListEmpty();
+        checkGalleryEmpty();
+        
+        // Add notification styles
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .notification {
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-20px);
+                padding: 12px 25px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                opacity: 0;
+                transition: opacity 0.3s, transform 0.3s;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .notification.success {
+                background: #4CAF50;
+            }
+            
+            .notification.warning {
+                background: #FF9800;
+            }
+            
+            .notification.info {
+                background: #2196F3;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
